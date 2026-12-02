@@ -22,7 +22,7 @@ For JUnit evidence, run the `check` command from `.foreman/contract.yaml`. It ru
 
 ## Drive a criterion
 
-- For a file-content criterion, run `node -e 'console.log(require("node:fs").readFileSync(process.argv[1]).toString("hex"))' '<path>'` from the checkout. Compare the hex output, including `0a` for an expected trailing newline.
+- For a file-content criterion, run `node -e 'console.log(Array.from(require("node:fs").readFileSync(process.argv[1]), b => b.toString(16).padStart(2, "0")).join(" "))' '<path>'` from the checkout. Compare the space-separated hex bytes, including `0a` for an expected trailing newline.
 - A criterion about the library: call the export with `node --input-type=module -e 'import { normalizeWhitespace } from "./src/text.js"; console.log(JSON.stringify(normalizeWhitespace("...")))'` and compare the printed value.
 
 ## Evidence
